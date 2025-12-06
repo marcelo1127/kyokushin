@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Zen+Brush+II&display=swap');
+
+body { margin: 0; overflow: hidden; font-family: 'Poppins', sans-serif; background-color: #000; color: white; height: 100vh; display: flex; flex-direction: column; }
+#cenario { flex: 1; position: relative; background: #111; transition: background 2.5s ease-in-out; overflow: hidden; display: flex; }
+.bg-kanji { font-family: 'Zen Brush II', serif; font-size: 25rem; opacity: 0.04; color: white; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 0; pointer-events: none; }
+.chao { position: absolute; bottom: 0; width: 100%; height: 22%; background: linear-gradient(to top, #2d1a14, #5d4037 80%, transparent 100%); z-index: 10; transform-origin: bottom; animation: subirChao 1.5s ease-out; }
+.nuvem { background: rgba(255,255,255,0.8); border-radius: 50px; position: absolute; filter: blur(8px); animation: flutuarNuvem 60s linear infinite; opacity: 0.4; }
+
+/* --- ZONA DE DANÇA --- */
+#zona-de-danca {
+    position: absolute; top: 10%; right: 5%; width: 200px; height: 300px;
+    z-index: 150; pointer-events: none;
+    display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 15px;
+}
+.orbe-coletado {
+    width: 30px; height: 30px; border-radius: 50%;
+    box-shadow: 0 0 20px currentColor;
+    mix-blend-mode: screen; 
+    position: relative;
+    animation: dançaAlegre 4s ease-in-out infinite alternate;
+}
+@keyframes dançaAlegre {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(10px, -15px) scale(1.1); }
+}
+
+/* --- ANIMAÇÕES DE ENTRADA --- */
+@keyframes entradaChao { from { transform: translate(0, 60vh) scale(0.2); opacity: 0; } to { transform: translate(0, 0) scale(1); opacity: 1; } }
+@keyframes entradaCeu { from { transform: translate(0, -50vh) scale(0.2); opacity: 0; } to { transform: translate(0, 0) scale(1); opacity: 1; } }
+@keyframes entradaSol { from { transform: translate(-45vw, 5vh) scale(0.2); opacity: 0; box-shadow: 0 0 50px yellow; } to { transform: translate(0, 0) scale(1); opacity: 1; box-shadow: 0 0 15px currentColor; } }
+@keyframes entradaTronco { from { transform: translate(-45vw, 65vh) scale(0.2); opacity: 0; } to { transform: translate(0, 0) scale(1); opacity: 1; } }
+@keyframes entradaSuave { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+
+
+/* --- FAIXA BRANCA (Fuji Silhueta Pura e Nítida) --- */
+.neve-calma { width: 6px; height: 6px; background: rgba(255,255,255,0.7); border-radius: 50%; position: absolute; top: -10px; filter: blur(1px); z-index: 10; }
+
+.fuji-realista {
+    position: absolute; bottom: 18%; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 400px; z-index: 1; opacity: 0; 
+    animation: aparecerFujiSombra 5s ease-out forwards;
+    /* REMOVIDO O BLUR PARA FICAR NÍTIDO */
+}
+.fuji-shape {
+    position: absolute; bottom: 0; width: 100%; height: 100%;
+    background: #000; /* Cor preta sólida para silhueta */
+    /* Forma orgânica da montanha */
+    clip-path: polygon(50% 5%, 63% 25%, 80% 55%, 100% 100%, 0% 100%, 20% 60%, 38% 25%);
+}
+@keyframes aparecerFujiSombra { from { opacity: 0; } to { opacity: 0.9; /* Alta opacidade para contraste */ } }
+
+
+/* --- OUTRAS FAIXAS (Mantidas) --- */
+.sol-nascente { width: 200px; height: 200px; background: linear-gradient(to top, #ff4500, #ffcc00); border-radius: 50%; position: absolute; bottom: 22%; left: 50%; transform: translateX(-50%); box-shadow: 0 0 50px rgba(255, 69, 0, 0.6); z-index: 5; animation: nascer 3s ease-out forwards; }
+.raios { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 2px dashed rgba(255, 204, 0, 0.3); animation: girar 30s linear infinite; }
+.passaro { width: 20px; height: 10px; border-top: 2px solid #333; border-left: 2px solid transparent; position: absolute; border-radius: 50% 50% 0 0; transform: rotate(45deg); animation: voar 15s linear infinite; }
+.planta-azul { width: 15px; height: 0; background: #4caf50; position: absolute; bottom: 22%; left: 50%; transform: translateX(-50%); border-radius: 5px; z-index: 11; animation: crescerPlanta 2.5s ease-out forwards, balancar 4s ease-in-out infinite alternate; }
+.folha-azul { width: 30px; height: 30px; background: #66bb6a; border-radius: 0 50% 0 50%; position: absolute; top: 0; left: -15px; }
+.sol-forte { width: 180px; height: 180px; background: #fff176; border-radius: 50%; position: absolute; top: 8%; left: 50%; transform: translateX(-50%); box-shadow: 0 0 80px #ffd600, 0 0 150px #ff6f00; z-index: 1; animation: pulsarCalor 3s infinite alternate; }
+.arvore-tronco { width: 40px; height: 0; background: #5d4037; position: absolute; bottom: 22%; left: 50%; transform: translateX(-50%); z-index: 11; animation: crescerTronco 2s ease-out forwards; }
+.copa { width: 0; height: 0; background: #2e7d32; border-radius: 50%; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); box-shadow: 10px 10px 0 rgba(0,0,0,0.1); animation: crescerCopa 2.5s 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+.folha-caindo { width: 10px; height: 10px; background: #81c784; border-radius: 0 50% 0 50%; position: absolute; z-index: 20; animation: cairFolha 5s linear infinite; }
+.tronco-velho { width: 70px; height: 450px; background: repeating-linear-gradient(90deg, #3e2723, #5d4037 5%, #3e2723 10%); position: absolute; bottom: 20%; left: 50%; transform: translateX(-50%); z-index: 11; border-radius: 8px; box-shadow: inset 0 0 30px #1b1b1b; animation: tremer 0.2s infinite alternate; }
+.rachadura { position: absolute; background: #211411; width: 80%; height: 2px; left: 10%; border-radius: 50%; opacity: 0.7; }
+.musgo { position: absolute; background: #558b2f; width: 30px; height: 30px; border-radius: 50%; filter: blur(3px); opacity: 0.6; }
+.poeira { width: 5px; height: 5px; background: #d7ccc8; position: absolute; border-radius: 50%; animation: subirPoeira 3s ease-out infinite; }
+
+/* --- PRETA (O Universo Brilhante) --- */
+.estrela-preta { background: white; position: absolute; border-radius: 50%; box-shadow: 0 0 8px white; animation: piscarEstrela 4s infinite alternate; }
+.nebulosa { position: absolute; top: 50%; left: 50%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(60, 20, 100, 0.5) 0%, rgba(0,0,0,0) 70%); filter: blur(60px); animation: girarNebulosa 80s linear infinite; transform: translate(-50%, -50%); }
+
+/* --- NOVA ANIMAÇÃO: A GRANDE EXPLOSÃO (BIG BANG) --- */
+.big-bang-explosion {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 20px; height: 20px; background: white; border-radius: 50%;
+    z-index: 1000; box-shadow: 0 0 50px white, 0 0 100px white;
+    animation: expandirExplosao 1.2s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+}
+@keyframes expandirExplosao {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { opacity: 1; box-shadow: 0 0 200px white, 0 0 500px white; }
+    100% { transform: translate(-50%, -50%) scale(50); opacity: 0; }
+}
+
+/* --- KEYFRAMES GERAIS --- */
+@keyframes cairNeveCalma { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 20% { opacity: 0.8; } 100% { transform: translateY(110vh) rotate(180deg); opacity: 0; } }
+@keyframes subirChao { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes nascer { from { bottom: -200px; opacity: 0; } to { bottom: 22%; opacity: 1; } }
+@keyframes girar { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes flutuarNuvem { from { left: -20%; } to { left: 120%; } }
+@keyframes crescerPlanta { to { height: 200px; } }
+@keyframes balancar { 0% { transform: translateX(-50%) rotate(2deg); } 100% { transform: translateX(-50%) rotate(-2deg); } }
+@keyframes pulsarCalor { from { transform: translateX(-50%) scale(1); opacity: 0.8; } to { transform: translateX(-50%) scale(1.1); opacity: 1; } }
+@keyframes crescerTronco { to { height: 300px; } }
+@keyframes crescerCopa { to { width: 250px; height: 250px; } }
+@keyframes cairFolha { 0% { top: -10%; transform: rotate(0deg) translateX(0); opacity: 0; } 20% { opacity: 1; } 100% { top: 100%; transform: rotate(360deg) translateX(50px); opacity: 0; } }
+@keyframes subirPoeira { 0% { transform: translateY(0); opacity: 0.8; } 100% { transform: translateY(-200px); opacity: 0; } }
+@keyframes tremer { from { transform: translateX(-51%); } to { transform: translateX(-49%); } }
+@keyframes piscarEstrela { 0% { opacity: 0.3; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.2); } }
+@keyframes girarNebulosa { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* CAIXA DE TEXTO */
+#info-box { position: absolute; top: 30px; left: 30px; width: 400px; background: rgba(0, 0, 0, 0.85); padding: 30px; border-radius: 15px; text-align: left; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(15px); z-index: 200; box-shadow: 0 15px 40px rgba(0,0,0,0.6); }
+h1 { color: #fff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px; font-size: 1.6rem; border-bottom: 3px solid #ce2029; display: inline-block;}
+p { margin: 0; font-size: 1.05rem; line-height: 1.6; color: #e0e0e0; }
+.metafora { color: #b0bec5; font-style: italic; font-size: 0.95rem; margin-top: 20px; display: block; padding-left: 15px; border-left: 4px solid #ce2029; background: rgba(255,255,255,0.05); padding: 10px;}
+#menu { height: 90px; background: #1a1a1a; display: flex; justify-content: center; align-items: center; gap: 15px; z-index: 200; box-shadow: 0 -5px 20px rgba(0,0,0,0.5); position: relative; }
+.btn-faixa { width: 45px; height: 45px; border-radius: 50%; border: 2px solid #444; cursor: pointer; transition: 0.3s; position: relative; z-index: 202;}
+.btn-faixa:hover { transform: translateY(-5px); }
+.btn-faixa.active { border-color: white; transform: scale(1.1); box-shadow: 0 0 15px rgba(255,255,255,0.3); }
+.btn-white { background: #fff; } .btn-orange { background: #ff9800; } .btn-blue { background: #2196f3; } .btn-yellow { background: #ffeb3b; } .btn-green { background: #4caf50; } .btn-brown { background: #795548; } .btn-black { background: #000; border: 1px solid #555; }
